@@ -1,24 +1,23 @@
-import { useState } from "react";
-import { useEffect } from "react";
-import { useCart } from "../context/CartContext";
+import { useEffect, useState } from "react";
+import { add, remove } from "../store/cartSlice";
+import { useDispatch, useSelector } from "react-redux";
 import "./ProductCard.css";
 
 export const ProductCard = ({product}) => {
-  const { cartList, addToCart, removeFromCart } = useCart();
+  const dispatch = useDispatch();
+  const cartList = useSelector(state => state.cartState.cartList);
   const [isInCart, setIsInCart] = useState(false);
 
-  const {id, name, price, image} = product;
+  const {name, price, image} = product;
 
   useEffect(() => {
-    const productIsInCart = cartList.find(cartItem => cartItem.id === id);
-
-    if(productIsInCart){
+    const productInCart = cartList.find(p => p.id === product.id);
+    if (productInCart) {
       setIsInCart(true);
     } else {
       setIsInCart(false);
     }
-
-  }, [cartList, id]);
+  }, [cartList, product.id]);
 
   return (
     <div className="productCard">
@@ -26,7 +25,7 @@ export const ProductCard = ({product}) => {
       <p className="name">{name}</p>
       <div className="action">
         <p>${price}</p>
-        { isInCart ? (<button className="remove" onClick={() => removeFromCart(product)}>Remove</button>) :  (<button onClick={() => addToCart(product)}>Add To Cart</button>) }
+        {isInCart ? <button className="remove" onClick={() => dispatch(remove(product))}>Remove</button> : <button className="add" onClick={() => dispatch(add(product))}>Add To Cart</button>}
       </div>
     </div>
   )

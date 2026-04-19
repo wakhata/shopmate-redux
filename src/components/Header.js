@@ -1,16 +1,17 @@
+import { useSelector } from "react-redux";
 import { Link, NavLink } from "react-router-dom"; 
 import Logo from "../assets/logo.png"
-import { useCart } from "../context/CartContext";
 import "./Header.css";
 
 export const Header = () => {
-  const { cartList } = useCart();
+
+  const cartList = useSelector(state => state.cartState.cartList);
 
   return (
     <header>
       <Link to="/" className="logo">
         <img src={Logo} alt="Shopmate Logo" />
-        <span>Shopping Cart</span>
+        <span>Redux Cart</span>
       </Link>
       <nav className="navigation">
         <NavLink to="/" className="link" end>Home</NavLink>
